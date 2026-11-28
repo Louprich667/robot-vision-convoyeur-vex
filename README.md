@@ -8,7 +8,9 @@ Un convoyeur amène des écrous sous une caméra. Un programme **Python / OpenCV
 📓 **Notebook d'analyse** : [`notebook/Robot_Vision_VEX_analyse.ipynb`](notebook/Robot_Vision_VEX_analyse.ipynb)
 📄 **Rapport** : [`rapport/rapport_systeme_robotique.pdf`](rapport/rapport_systeme_robotique.pdf)
 
-![Système final](images/systeme_final_2.png)
+![Démonstration](images/demo.gif)
+
+*Extrait de la démonstration : l'engrenage arrive sous le bras, le tapis s'arrête, le bras le saisit et le dépose dans le bac. Vidéo complète : [`images/demo.mp4`](images/demo.mp4).*
 
 ## Fonctionnement
 
@@ -29,14 +31,15 @@ src/detection.py   détection OpenCV (recadrage, seuillage, contours, classement
 src/conveyor.py    commande du convoyeur par relais (Raspberry Pi, GPIO 17)
 src/bras_vex.py    séquence de saisie et de dépose du bras VEX (VEXcode Python)
 notebook/          analyse pas à pas, exécutée sur les images du banc
-images/            photos et captures du système
+images/            photos, captures et vidéo de démonstration
 rapport/           rapport complet (PDF)
 ```
 
 ## Résultats
 
 - Rapport : environ **95 % de détections correctes** et **90 % de saisies réussies** sur le banc.
-- Notebook : sur l'image du banc, le code retrouve les 4 écrous et isole le seul gros. Le résultat reste correct pour un seuil de 75 à 95.
+- Notebook, image du banc : le code retrouve les 4 écrous et isole le seul gros. Le résultat reste correct pour un seuil de 75 à 95.
+- Notebook, vidéo : l'objet est suivi image par image. Le tapis l'arrête sous le bras avec un écart de 1,5 px, et le cycle complet (transport, saisie, dépose) dure environ 6,5 s.
 
 ## Lancer le notebook
 
